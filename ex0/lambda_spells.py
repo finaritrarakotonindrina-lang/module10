@@ -5,7 +5,8 @@ def artifact_sorter(artifacts: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(artifacts, key=lambda relic: relic['power'], reverse=True)
 
 
-def power_filter(mages: list[dict[str, Any]], min_power: int) -> list[dict[str, Any]]:
+def power_filter(mages: list[dict[str, Any]],
+                 min_power: int) -> list[dict[str, Any]]:
     return list(filter(lambda mage: mage['power'] >= min_power, mages))
 
 
@@ -16,7 +17,8 @@ def spell_transformer(spells: list[str]) -> list[str]:
 def mage_stats(mages: list[dict[str, Any]]) -> dict[str, Any]:
     peak = max(mages, key=lambda mage: mage['power'])['power']
     trough = min(mages, key=lambda mage: mage['power'])['power']
-    average = round(sum(map(lambda mage: mage['power'], mages)) / len(mages), 2)
+    average = round(sum(map(
+        lambda mage: mage['power'], mages)) / len(mages), 2)
     return {"max_power": peak, "min_power": trough, "avg_power": average}
 
 
